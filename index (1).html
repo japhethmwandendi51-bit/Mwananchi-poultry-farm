@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MWANANCHI POULTRY FARM - Biashara & Usimamizi wa Shamba</title>
+    <style>
+        :root {
+            --primary: #14532d;
+            --primary-light: #166534;
+            --accent: #d97706;
+            --accent-hover: #b45309;
+            --bg-dark: #0f172a;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --danger: #dc2626;
+            --success: #16a34a;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body {
+            background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+        header {
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-icon { font-size: 28px; background: var(--accent); padding: 8px 12px; border-radius: 10px; }
+        .brand h1 { font-size: 1.3rem; letter-spacing: 0.5px; color: #f8fafc; }
+        .brand p { font-size: 0.8rem; color: #94a3b8; }
+        .sync-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(22, 163, 74, 0.2); border: 1px solid #22c55e;
+            color: #86efac; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem;
+        }
+        .btn {
+            padding: 10px 18px; border: none; border-radius: 8px; cursor: pointer;
+            font-weight: 600; font-size: 0.9rem; transition: all 0.2s;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn-accent { background: var(--accent); color: white; }
+        .btn-accent:hover { background: var(--accent-hover); }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-light); }
+        .btn-danger { background: var(--danger); color: white; padding: 6px 10px; font-size: 0.8rem; }
+        .btn-success { background: var(--success); color: white; padding: 6px 10px; font-size: 0.8rem; }
+        .btn-outline { background: transparent; border: 1px solid #cbd5e1; color: white; }
+        .container { max-width: 1200px; margin: 24px auto; padding: 0 16px; }
+        .hero {
+            background: linear-gradient(rgba(6, 78, 59, 0.88), rgba(15, 23, 42, 0.92)),
+                        radial-gradient(circle at top right, #d97706, transparent);
+            color: white; padding: 36px 28px; border-radius: 16px; margin-bottom: 24px;
+            border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        .hero h2 { font-size: 1.8rem; margin-bottom: 8px; }
+        .hero p { color: #cbd5e1; max-width: 700px; line-height: 1.5; margin-bottom: 18px; }
+        .pills { display: flex; gap: 10px; flex-wrap: wrap; }
+        .pill { background: rgba(255,255,255,0.12); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; border: 1px solid rgba(255,255,255,0.2); }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+        .card {
+            background: var(--card-bg); border-radius: 14px; padding: 22px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15); margin-bottom: 20px;
+        }
+        .card h3 {
+            color: var(--primary); margin-bottom: 16px; padding-bottom: 10px;
+            border-bottom: 2px solid #f1f5f9; display: flex; align-items: center; gap: 8px;
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.9rem; }
+        th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: #f8fafc; color: var(--text-muted); font-weight: 600; }
+        .form-group { margin-bottom: 14px; }
+        label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: #334155; }
+        input, select, textarea {
+            width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1;
+            border-radius: 8px; font-size: 0.95rem;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+        .payment-box {
+            background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px;
+            padding: 14px; margin-top: 14px;
+        }
+        .payment-item { padding: 8px 0; border-bottom: 1px dashed #86efac; font-size: 0.9rem; }
+        .payment-item:last-child { border-bottom: none; }
+        .badge { padding: 4px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; }
+        .badge-pending { background: #fef3c7; color: #92400e; }
+        .badge-paid { background: #dcfce7; color: #166534; }
+        .badge-danger { background: #fee2e2; color: #991b1b; }
+        /* Admin Styles */
+        #admin-section { display: none; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px; }
+        .kpi-card { background: white; padding: 18px; border-radius: 12px; border-left: 5px solid var(--primary); }
+        .kpi-card.income { border-left-color: var(--success); }
+        .kpi-card.expense { border-left-color: var(--danger); }
+        .kpi-card.profit { border-left-color: var(--accent); }
+        .kpi-title { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+        .kpi-val { font-size: 1.4rem; font-weight: 800; margin-top: 6px; color: var(--text-main); }
+        .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+        .tab-btn {
+            background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.25);
+            padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600;
+        }
+        .tab-btn.active { background: var(--accent); border-color: var(--accent); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        /* Modal */
+        .modal {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+            justify-content: center; align-items: center; z-index: 999; padding: 16px;
+        }
+        .modal-content { background: white; padding: 28px; border-radius: 16px; max-width: 400px; width: 100%; }
+        .table-responsive { overflow-x: auto; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <div class="brand-icon">🐓</div>
+        <div>
+            <h1>MWANANCHI POULTRY FARM</h1>
+            <p>Biashara ya Kuku wa Nyama (Broilers) & Mayai (Layers) <span id="cloudStatus" class="sync-badge">● Cloud Sync Active</span></p>
+        </div>
+    </div>
+    <div>
+        <button id="openLoginBtn" class="btn btn-accent">🔒 Ingia Admin Portal</button>
+        <button id="logoutBtn" class="btn btn-outline" style="display:none;">🚪 Toka (Logout)</button>
+    </div>
+</header>
+
+<div class="container">
+    <!-- PUBLIC STOREFRONT -->
+    <div id="public-section">
+        <div class="hero">
+            <h2>Karibu MWANANCHI POULTRY FARM</h2>
+            <p>Tunazalisha na kuuza kuku bora wa nyama (Broilers) na mayai safi ya kisasa (Layers) kwa bei nafuu ya shambani. Weka oda yako hapa chini na ufanye malipo kwa urahisi.</p>
+            <div class="pills">
+                <span class="pill" id="pill-egg">🥚 Trei 1 ya Mayai = TZS 10,000</span>
+                <span class="pill" id="pill-broiler">🍗 Kuku wa Nyama (Broiler) = TZS 10,000</span>
+                <span class="pill">🚚 Tunafikisha Mzigo Ulipo</span>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div>
+                <div class="card">
+                    <h3>📦 Bidhaa Zetu & Bei Rasmi</h3>
+                    <table>
+                        <thead>
+                            <tr><th>Bidhaa</th><th>Maelezo</th><th>Bei (TZS)</th></tr>
+                        </thead>
+                        <tbody id="publicProductsTable">
+                            <tr><td><strong>Mayai (Trei 1)</strong></td><td>Trei yenye mayai 30 makubwa na safi</td><td><strong>10,000 /=</strong></td></tr>
+                            <tr><td><strong>Kuku wa Nyama (Broiler)</strong></td><td>Kuku aliyenona na mwenye afya bora</td><td><strong>10,000 /=</strong></td></tr>
+                            <tr><td><strong>Kuku wa Mayai (Ex-Layer)</strong></td><td>Kuku wa mayai waliostaafu</td><td><strong>9,000 /=</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h3>💳 Njia za Malipo (Payment Options)</h3>
+                    <p style="font-size:0.85rem; color:#475569; margin-bottom:8px;">Fanya malipo kupitia namba zetu rasmi hapa chini kisha jaza fomu ya oda:</p>
+                    <div class="payment-box" id="publicPaymentBox">
+                        <div class="payment-item"><strong>1. NMB LIPA NAMBA:</strong> 12473037 <br><span style="color:#166534;">Jina: REBECCA LAMSI NJOMBO</span></div>
+                        <div class="payment-item"><strong>2. HALOTEL (Halopesa):</strong> 0613713199 <br><span style="color:#166534;">Jina: FRANK EPHRAIM MWANDENDI</span></div>
+                        <div class="payment-item"><strong>3. TIGO (Mixx by Yas):</strong> 0675263199 <br><span style="color:#166534;">Jina: FRANK EPHRAIM MWANDENDI</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🛒 Weka Oda Yako Hapa</h3>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label>Jina Kamili la Mteja</label>
+                        <input type="text" id="custName" placeholder="Mfano: Neema Joseph" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Namba ya Simu ya Mteja</label>
+                        <input type="tel" id="custPhone" placeholder="Mfano: 0712 345 678" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Chagua Bidhaa</label>
+                        <select id="orderProduct" required>
+                            <option value="Mayai (Trei 1)" data-price="10000">Mayai - Trei 1 (TZS 10,000)</option>
+                            <option value="Kuku wa Nyama (Broiler)" data-price="10000">Kuku wa Nyama - Broiler (TZS 10,000)</option>
+                            <option value="Kuku wa Mayai (Ex-Layer)" data-price="9000">Kuku wa Mayai - Ex-Layer (TZS 9,000)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Idadi (Trei au Kuku)</label>
+                        <input type="number" id="orderQty" value="1" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Njia ya Malipo Uliyotumia</label>
+                        <select id="orderPaymentMethod" required>
+                            <option value="NMB Lipa Namba (12473037)">NMB Lipa Namba (12473037 - Rebecca Njombe)</option>
+                            <option value="Halotel (0613713199)">Halotel (0613713199 - Frank Mwandendi)</option>
+                            <option value="Tigo / Mixx (0675263199)">Tigo / Mixx (0675263199 - Frank Mwandendi)</option>
+                            <option value="Malipo Mzigo Ukifika (COD)">Malipo Mzigo Ukifika (Cash on Delivery)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Eneo la Kufikishiwa Mzigo & Namba ya Muamala</label>
+                        <textarea id="orderNotes" rows="2" placeholder="Mfano: Sinza Mori, Muamala ID: 8493021..." required></textarea>
+                    </div>
+                    <div style="background:#f8fafc; padding:12px; border-radius:8px; margin-bottom:14px; font-weight:700; color:var(--primary);">
+                        Jumla ya Malipo: <span id="orderTotalDisplay">TZS 10,000</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">✅ Tuma Oda Sasa</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD -->
+    <div id="admin-section">
+        <div style="display:flex; justify-content:space-between; align-items:center; color:white; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+            <div>
+                <h2 style="font-size:1.5rem;">📊 Dashibodi ya Admin — MWANANCHI POULTRY FARM</h2>
+                <p style="font-size:0.85rem; color:#94a3b8;">Umeingia kama: <strong id="currentAdminLabel" style="color:#fbbf24;">Admin</strong> | Taarifa zote zinaonekana live kwenye PC na Simu zote</p>
+            </div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card income">
+                <div class="kpi-title">Jumla ya Mapato (Income)</div>
+                <div class="kpi-val" id="kpiIncome">TZS 0</div>
+            </div>
+            <div class="kpi-card expense">
+                <div class="kpi-title">Jumla ya Gharama (Expenses)</div>
+                <div class="kpi-val" id="kpiExpense">TZS 0</div>
+            </div>
+            <div class="kpi-card profit">
+                <div class="kpi-title">Faida Halisi (Net Profit)</div>
+                <div class="kpi-val" id="kpiProfit">TZS 0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">Kuku Waliopo Bandani</div>
+                <div class="kpi-val" id="kpiBirds">0</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="tab-ledger">📒 General Ledger</button>
+            <button class="tab-btn" data-tab="tab-orders">🛒 Oda za Wateja</button>
+            <button class="tab-btn" data-tab="tab-flocks">🐔 Idadi & Vifo vya Kuku</button>
+            <button class="tab-btn" data-tab="tab-feed">🌾 Matumizi ya Chakula</button>
+            <button class="tab-btn" data-tab="tab-health">💉 Dawa & Chanjo</button>
+            <button class="tab-btn" data-tab="tab-issues">🏠 Changamoto za Mabanda</button>
+            <button class="tab-btn" data-tab="tab-security">🔑 Badili Password</button>
+        </div>
+
+        <!-- 1. GENERAL LEDGER -->
+        <div id="tab-ledger" class="tab-content active">
+            <div class="grid-2">
+                <div class="card">
+                    <h3>➕ Rekodi Muamala (Mapato / Gharama)</h3>
+                    <form id="ledgerForm">
+                        <div class="form-group"><label>Tarehe</label><input type="date" id="ledDate" required></div>
+                        <div class="form-group">
+                            <label>Aina ya Muamala</label>
+                            <select id="ledType" required>
+                                <option value="Income">Mapato (Income +)</option>
+                                <option value="Expense">Gharama / Matumizi (Expense -)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Kipengele (Category)</label>
+                            <select id="ledCategory" required>
+                                <option value="Mauzo ya Mayai">Mauzo ya Mayai</option>
+                                <option value="Mauzo ya Kuku">Mauzo ya Kuku</option>
+                                <option value="Ununuzi wa Chakula">Ununuzi wa Chakula</option>
+                                <option value="Ununuzi wa Vifaranga">Ununuzi wa Vifaranga</option>
+                                <option value="Dawa na Chanjo">Dawa na Chanjo</option>
+                                <option value="Mishahara na Uendeshaji">Mishahara na Uendeshaji</option>
+                                <option value="Umeme, Maji na Usafiri">Umeme, Maji na Usafiri</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Maelezo</label><input type="text" id="ledDesc" placeholder="Mfano: Mifuko 10 ya Layers Mash" required></div>
+                        <div class="form-group"><label>Kiasi (TZS)</label><input type="number" id="ledAmount" min="1" required></div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">💾 Hifadhi Kwenye Ledger</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h3>📒 Daftari Kuu la Hesabu (General Ledger)</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>Tarehe</th><th>Aina</th><th>Maelezo</th><th>Kiasi (TZS)</th><th>Futa</th></tr></thead>
+                            <tbody id="ledgerTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. ORDERS -->
+        <div id="tab-orders" class="tab-content">
+            <div class="card">
+                <h3>🛒 Oda Zote za Wateja (Live)</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead><tr><th>Tarehe</th><th>Mteja & Simu</th><th>Bidhaa & Idadi</th><th>Jumla (TZS)</th><th>Malipo & Eneo</th><th>Hali</th><th>Hatua</th></tr></thead>
+                        <tbody id="ordersTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. FLOCK COUNT & MORTALITY -->
+        <div id="tab-flocks" class="tab-content">
+            <div class="grid-2">
+                <div class="card">
+                    <h3>🐔 Rekodi Idadi ya Kuku & Vifo</h3>
+                    <form id="flockForm">
+                        <div class="form-group"><label>Tarehe</label><input type="date" id="flkDate" required></div>
+                        <div class="form-group"><label>Jina la Banda</label><input type="text" id="flkHouse" placeholder="Mfano: Banda A (Layers)" required></div>
+                        <div class="form-group">
+                            <label>Aina ya Tukio</label>
+                            <select id="flkAction" required>
+                                <option value="Ingiza Kuku Wapya">Ingiza Kuku Wapya (+)</option>
+                                <option value="Rekodi Vifo (Mortality)">Rekodi Vifo / Mortality (-)</option>
+                                <option value="Kuku Waliouzwa">Kuku Waliouzwa (-)</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Idadi ya Kuku</label><input type="number" id="flkCount" min="1" required></div>
+                        <div class="form-group"><label>Sababu / Maelezo</label><input type="text" id="flkNotes" placeholder="Mfano: Kundi jipya au sababu ya kifo" required></div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">💾 Hifadhi Taarifa za Kuku</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h3>📊 Historia ya Idadi na Vifo vya Kuku</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>Tarehe</th><th>Banda</th><th>Tukio</th><th>Idadi</th><th>Maelezo</th><th>Futa</th></tr></thead>
+                            <tbody id="flockTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. FEED MANAGEMENT -->
+        <div id="tab-feed" class="tab-content">
+            <div class="grid-2">
+                <div class="card">
+                    <h3>🌾 Rekodi Matumizi ya Chakula</h3>
+                    <form id="feedForm">
+                        <div class="form-group"><label>Tarehe</label><input type="date" id="fdDate" required></div>
+                        <div class="form-group"><label>Banda</label><input type="text" id="fdHouse" placeholder="Mfano: Banda B (Broilers)" required></div>
+                        <div class="form-group">
+                            <label>Aina ya Chakula</label>
+                            <select id="fdType" required>
+                                <option value="Starter Mash / Crumbs">Starter Mash / Crumbs</option>
+                                <option value="Grower Mash">Grower Mash</option>
+                                <option value="Finisher Pellets">Finisher Pellets</option>
+                                <option value="Layers Mash">Layers Mash</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Kilo Zilizotumika (Kg)</label><input type="number" step="0.1" id="fdKg" min="0.1" required></div>
+                        <div class="form-group"><label>Idadi ya Kuku Bandani</label><input type="number" id="fdBirds" min="1" required></div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">💾 Hifadhi Matumizi ya Chakula</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h3>📋 Kumbukumbu za Chakula</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>Tarehe</th><th>Banda</th><th>Chakula</th><th>Kilo (Kg)</th><th>Wastani/Kuku</th><th>Futa</th></tr></thead>
+                            <tbody id="feedTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. MEDICATION & VACCINATION -->
+        <div id="tab-health" class="tab-content">
+            <div class="grid-2">
+                <div class="card">
+                    <h3>💉 Panga Ratiba ya Dawa / Chanjo</h3>
+                    <form id="healthForm">
+                        <div class="form-group"><label>Tarehe ya Chanjo / Dawa</label><input type="date" id="hlDate" required></div>
+                        <div class="form-group"><label>Banda Husika</label><input type="text" id="hlHouse" placeholder="Mfano: Banda A" required></div>
+                        <div class="form-group"><label>Jina la Chanjo au Dawa</label><input type="text" id="hlMed" placeholder="Mfano: Newcastle (Lasota) / Vitamini" required></div>
+                        <div class="form-group"><label>Njia / Kipimo</label><input type="text" id="hlDose" placeholder="Mfano: Kwenye maji ya kunywa / Matone machoni" required></div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">💾 Ongeza Kwenye Ratiba</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h3>📅 Ratiba ya Dawa na Chanjo</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>Tarehe</th><th>Banda</th><th>Dawa/Chanjo</th><th>Kipimo</th><th>Hali</th><th>Hatua</th></tr></thead>
+                            <tbody id="healthTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. HOUSE CHALLENGES -->
+        <div id="tab-issues" class="tab-content">
+            <div class="grid-2">
+                <div class="card">
+                    <h3>🏠 Ripoti Changamoto za Mabanda</h3>
+                    <form id="issueForm">
+                        <div class="form-group"><label>Tarehe</label><input type="date" id="isDate" required></div>
+                        <div class="form-group"><label>Banda</label><input type="text" id="isHouse" placeholder="Mfano: Banda C" required></div>
+                        <div class="form-group">
+                            <label>Aina ya Changamoto</label>
+                            <select id="isType" required>
+                                <option value="Dalili za Ugonjwa">Dalili za Ugonjwa</option>
+                                <option value="Uharibifu wa Banda / Paa / Wavu">Uharibifu wa Banda / Paa / Wavu</option>
+                                <option value="Uhaba wa Maji / Umeme">Uhaba wa Maji / Umeme</option>
+                                <option value="Joto Kali / Baridi">Joto Kali / Baridi</option>
+                                <option value="Wanyama Waharibifu / Wadudu">Wanyama Waharibifu / Wadudu</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Maelezo & Hatua Zilizochukuliwa</label><textarea id="isDesc" rows="3" required></textarea></div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">💾 Ripoti Changamoto</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h3>⚠️ Changamoto Zilizoripotiwa</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>Tarehe</th><th>Banda</th><th>Tatizo</th><th>Maelezo</th><th>Hali</th><th>Hatua</th></tr></thead>
+                            <tbody id="issueTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. CHANGE ADMIN PASSWORD -->
+        <div id="tab-security" class="tab-content">
+            <div class="card" style="max-width: 500px;">
+                <h3>🔑 Badili Password ya Admin</h3>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:16px;">Badili nenosiri (password) la akaunti yako au ya Admin mwenzako. Mabadiliko yatahifadhiwa mtandaoni (Cloud) papo hapo.</p>
+                <form id="changePassForm">
+                    <div class="form-group">
+                        <label>Chagua Akaunti ya Admin</label>
+                        <select id="secAdminUser" required>
+                            <option value="admin1">Admin 1 (admin1)</option>
+                            <option value="admin2">Admin 2 (admin2)</option>
+                            <option value="admin3">Admin 3 (admin3)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Weka Password Mpya</label>
+                        <input type="password" id="secNewPass" placeholder="Andika password mpya" minlength="4" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Thibitisha Password Mpya</label>
+                        <input type="password" id="secConfirmPass" placeholder="Rudia password mpya" minlength="4" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">💾 Hifadhi Password Mpya</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ADMIN LOGIN MODAL (CLEAN - NO PASSWORDS SHOWN PUBLICLY) -->
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <h3 style="color:var(--primary); margin-bottom:8px;">🔒 Ingia Portal ya Admin</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:16px;">Sehemu hii ni kwa ajili ya Ma-Admin watatu wa Mwananchi Poultry Farm pekee.</p>
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="loginUser" placeholder="Ingiza username yako" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPass" placeholder="Ingiza password yako" required>
+            </div>
+            <p id="loginError" style="color:var(--danger); font-size:0.85rem; margin-bottom:10px; display:none;">Username au Password si sahihi!</p>
+            <div style="display:flex; gap:10px;">
+                <button type="submit" class="btn btn-primary" style="flex:1; justify-content:center;">Ingia</button>
+                <button type="button" id="closeLoginBtn" class="btn" style="background:#e2e8f0;">Funga</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- FIREBASE REALTIME CLOUD SDK -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+        getFirestore, collection, addDoc, deleteDoc, updateDoc, setDoc, getDoc, doc, onSnapshot, query, orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyByrCCaWVER9vL6YDEZLYDE_XMU7IZ6HY",
+        authDomain: "mwananchi-poultryfarm.firebaseapp.com",
+        projectId: "mwananchi-poultryfarm",
+        storageBucket: "mwananchi-poultryfarm.firebasestorage.app",
+        messagingSenderId: "461242447329",
+        appId: "1:461242447329:web:8156f18f7a1309da305ca8",
+        measurementId: "G-Q73NKZ9X63"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Set default dates
+    const today = new Date().toISOString().split('T')[0];
+    ['ledDate', 'flkDate', 'fdDate', 'hlDate', 'isDate'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = today;
+    });
+
+    // Order total live calculation
+    const orderProduct = document.getElementById('orderProduct');
+    const orderQty = document.getElementById('orderQty');
+    const orderTotalDisplay = document.getElementById('orderTotalDisplay');
+    function updateOrderTotal() {
+        const price = Number(orderProduct.options[orderProduct.selectedIndex].dataset.price);
+        const qty = Number(orderQty.value) || 0;
+        orderTotalDisplay.textContent = 'TZS ' + (price * qty).toLocaleString();
+    }
+    orderProduct.addEventListener('change', updateOrderTotal);
+    orderQty.addEventListener('input', updateOrderTotal);
+
+    // Submit Public Order to Cloud
+    document.getElementById('orderForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const price = Number(orderProduct.options[orderProduct.selectedIndex].dataset.price);
+        const qty = Number(orderQty.value);
+        try {
+            await addDoc(collection(db, "orders"), {
+                date: today,
+                name: document.getElementById('custName').value,
+                phone: document.getElementById('custPhone').value,
+                product: orderProduct.value,
+                qty: qty,
+                total: price * qty,
+                paymentMethod: document.getElementById('orderPaymentMethod').value,
+                notes: document.getElementById('orderNotes').value,
+                status: 'Inasubiri Malipo',
+                createdAt: Date.now()
+            });
+            alert('✅ Asante! Oda yako imetumwa kikamilifu na imefika kwa uongozi wa Mwananchi Poultry Farm.');
+            e.target.reset();
+            updateOrderTotal();
+        } catch (err) {
+            alert('Hitilafu imetokea wakati wa kutuma oda: ' + err.message);
+        }
+    });
+
+    // 3 Admins Authentication (Synced with Firestore so password changes work everywhere)
+    let ADMINS = {
+        'admin1': { pass: 'mwananchi1', label: 'Admin 1 (Mkurugenzi)' },
+        'admin2': { pass: 'mwananchi2', label: 'Admin 2 (Mhasibu)' },
+        'admin3': { pass: 'mwananchi3', label: 'Admin 3 (Meneja Shamba)' }
+    };
+
+    const adminsDocRef = doc(db, "settings", "admins");
+    onSnapshot(adminsDocRef, async (docSnap) => {
+        if (docSnap.exists()) {
+            ADMINS = docSnap.data();
+        } else {
+            await setDoc(adminsDocRef, ADMINS);
+        }
+    });
+
+    const loginModal = document.getElementById('loginModal');
+    const publicSection = document.getElementById('public-section');
+    const adminSection = document.getElementById('admin-section');
+    const openLoginBtn = document.getElementById('openLoginBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    function setAdminLoggedIn(adminLabel) {
+        publicSection.style.display = 'none';
+        adminSection.style.display = 'block';
+        openLoginBtn.style.display = 'none';
+        logoutBtn.style.display = 'inline-flex';
+        document.getElementById('currentAdminLabel').textContent = adminLabel;
+        sessionStorage.setItem('mpf_admin', adminLabel);
+    }
+
+    if (sessionStorage.getItem('mpf_admin')) {
+        setAdminLoggedIn(sessionStorage.getItem('mpf_admin'));
+    }
+
+    openLoginBtn.addEventListener('click', () => { loginModal.style.display = 'flex'; });
+    document.getElementById('closeLoginBtn').addEventListener('click', () => { loginModal.style.display = 'none'; });
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = document.getElementById('loginUser').value.trim().toLowerCase();
+        const p = document.getElementById('loginPass').value.trim();
+        if (ADMINS[u] && ADMINS[u].pass === p) {
+            document.getElementById('loginError').style.display = 'none';
+            loginModal.style.display = 'none';
+            setAdminLoggedIn(ADMINS[u].label);
+            e.target.reset();
+        } else {
+            document.getElementById('loginError').style.display = 'block';
+        }
+    });
+
+    logoutBtn.addEventListener('click', () => {
+        sessionStorage.removeItem('mpf_admin');
+        adminSection.style.display = 'none';
+        publicSection.style.display = 'block';
+        logoutBtn.style.display = 'none';
+        openLoginBtn.style.display = 'inline-flex';
+    });
+
+    // Change Password Handler
+    document.getElementById('changePassForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const userKey = document.getElementById('secAdminUser').value;
+        const newPass = document.getElementById('secNewPass').value.trim();
+        const confirmPass = document.getElementById('secConfirmPass').value.trim();
+        if (newPass !== confirmPass) {
+            alert('❌ Password mpya hazifanani! Tafadhali hakikisha zimefanana.');
+            return;
+        }
+        ADMINS[userKey].pass = newPass;
+        await setDoc(adminsDocRef, ADMINS);
+        alert('✅ Password ya ' + userKey + ' imebadilishwa kikamilifu!');
+        e.target.reset();
+    });
+
+    // Tabs Navigation
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(btn.dataset.tab).classList.add('active');
+        });
+    });
+
+    // 1. LEDGER REALTIME SYNC
+    document.getElementById('ledgerForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await addDoc(collection(db, "ledger"), {
+            date: document.getElementById('ledDate').value,
+            type: document.getElementById('ledType').value,
+            category: document.getElementById('ledCategory').value,
+            desc: document.getElementById('ledDesc').value,
+            amount: Number(document.getElementById('ledAmount').value),
+            createdAt: Date.now()
+        });
+        e.target.reset();
+        document.getElementById('ledDate').value = today;
+    });
+
+    onSnapshot(query(collection(db, "ledger"), orderBy("createdAt", "desc")), (snap) => {
+        let income = 0, expense = 0;
+        const tbody = document.getElementById('ledgerTableBody');
+        tbody.innerHTML = '';
+        snap.forEach(docSnap => {
+            const d = docSnap.data();
+            if (d.type === 'Income') income += Number(d.amount);
+            else expense += Number(d.amount);
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${d.date}</td>
+                <td><span class="badge ${d.type === 'Income' ? 'badge-paid' : 'badge-danger'}">${d.type}</span></td>
+                <td><strong>${d.category}</strong><br><small>${d.desc}</small></td>
+                <td><strong>${Number(d.amount).toLocaleString()}</strong></td>
+                <td><button class="btn btn-danger" onclick="deleteItem('ledger','${docSnap.id}')">X</button></td>
+            `;
+            tbody.appendChild(tr);
+        });
+        document.getElementById('kpiIncome').textContent = 'TZS ' + income.toLocaleString();
+        document.getElementById('kpiExpense').textContent = 'TZS ' + expense.toLocaleString();
+        document.getElementById('kpiProfit').textContent = 'TZS ' + (income - expense).toLocaleString();
+    });
+
+    // 2. ORDERS REALTIME SYNC
+    onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
+        const tbody = document.getElementById('ordersTableBody');
+        tbody.innerHTML = '';
+        snap.forEach(docSnap => {
+            const d = docSnap.data();
+            const isPaid = d.status === 'Imelipwa';
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${d.date}</td>
+                <td><strong>${d.name}</strong><br>${d.phone}</td>
+                <td>${d.product} (x${d.qty})</td>
+                <td><strong>${Number(d.total).toLocaleString()}</strong></td>
+                <td><small>${d.paymentMethod}<br>${d.notes}</small></td>
+                <td><span class="badge ${isPaid ? 'badge-paid' : 'badge-pending'}">${d.status}</span></td>
+                <td>
+                    ${!isPaid ? `<button class="btn btn-success" onclick="approveOrder('${docSnap.id}', '${d.name}', '${d.product}', ${d.qty}, ${d.total})">✔ Thibitisha</button>` : ''}
+                    <button class="btn btn-danger" onclick="deleteItem('orders','${docSnap.id}')">X</button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    });
+
+    window.approveOrder = async (id, name, product, qty, total) => {
+        await updateDoc(doc(db, "orders", id), { status: 'Imelipwa' });
+        await addDoc(collection(db, "ledger"), {
+            date: today,
+            type: 'Income',
+            category: product.includes('Mayai') ? 'Mauzo ya Mayai' : 'Mauzo ya Kuku',
+            desc: `Oda ya ${name} (${product} x${qty})`,
+            amount: Number(total),
+            createdAt: Date.now()
+        });
+    };
+
+    // 3. FLOCKS & MORTALITY REALTIME SYNC
+    document.getElementById('flockForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await addDoc(collection(db, "flocks"), {
+            date: document.getElementById('flkDate').value,
+            house: document.getElementById('flkHouse').value,
+            action: document.getElementById('flkAction').value,
+            count: Number(document.getElementById('flkCount').value),
+            notes: document.getElementById('flkNotes').value,
+            createdAt: Date.now()
+        });
+        e.target.reset();
+        document.getElementById('flkDate').value = today;
+    });
+
+    onSnapshot(query(collection(db, "flocks"), orderBy("createdAt", "desc")), (snap) => {
+        let totalBirds = 0;
+        const tbody = document.getElementById('flockTableBody');
+        tbody.innerHTML = '';
+        snap.forEach(docSnap => {
+            const d = docSnap.data();
+            const isAdd = d.action.includes('+');
+            if (isAdd) totalBirds += Number(d.count);
+            else totalBirds -= Number(d.count);
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${d.date}</td>
+                <td>${d.house}</td>
+                <td><span class="badge ${isAdd ? 'badge-paid' : 'badge-danger'}">${d.action}</span></td>
+                <td><strong>${d.count}</strong></td>
+                <td>${d.notes}</td>
+                <td><button class="btn btn-danger" onclick="deleteItem('flocks','${docSnap.id}')">X</button></td>
+            `;
+            tbody.appendChild(tr);
+        });
+        document.getElementById('kpiBirds').textContent = Math.max(0, totalBirds).toLocaleString();
+    });
+
+    // 4. FEED REALTIME SYNC
+    document.getElementById('feedForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await addDoc(collection(db, "feeds"), {
+            date: document.getElementById('fdDate').value,
+            house: document.getElementById('fdHouse').value,
+            type: document.getElementById('fdType').value,
+            kg: Number(document.getElementById('fdKg').value),
+            birds: Number(document.getElementById('fdBirds').value),
+            createdAt: Date.now()
+        });
+        e.target.reset();
+        document.getElementById('fdDate').value = today;
+    });
+
+    onSnapshot(query(collection(db, "feeds"), orderBy("createdAt", "desc")), (snap) => {
+        const tbody = document.getElementById('feedTableBody');
+        tbody.innerHTML = '';
+        snap.forEach(docSnap => {
+            const d = docSnap.data();
+            const grams = Math.round((d.kg * 1000) / d.birds);
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${d.date}</td>
+                <td>${d.house}</td>
+                <td>${d.type}</td>
+                <td><strong>${d.kg} Kg</strong></td>
+                <td>${grams}g / kuku</td>
+                <td><button class="btn btn-danger" onclick="deleteItem('feeds','${docSnap.id}')">X</button></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    });
+
+    // 5. HEALTH & VACCINES REALTIME SYNC
+    document.getElementById('healthForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await addDoc(collection(db, "health"), {
+            date: document.getElementById('hlDate').value,
+            house: document.getElementById('hlHouse').value,
+            med: document.getElementById('hlMed').value,
+            dose: document.getElementById('hlDose').value,
+            status: 'Inasubiri',
+            createdAt: Date.now()
+        });
+        e.target.reset();
+        document.getElementById('hlDate').value = today;
+    });
+
+    onSnapshot(query(collection(db, "health"), orderBy("createdAt", "desc")), (snap) => {
+        const tbody = document.getElementById('healthTableBody');
+        tbody.innerHTML = '';
+        snap.forEach(docSnap => {
+            const d = docSnap.data();
+            const done = d.status === 'Imetolewa';
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${d.date}</td>
+                <td>${d.house}</td>
+                <td><strong>${d.med}</strong></td>
+                <td>${d.dose}</td>
+                <td><span class="badge ${done ? 'badge-paid' : 'badge-pending'}">${d.status}</span></td>
+                <td>
+                    ${!done ? `<button class="btn btn-success" onclick="markHealthDone('${docSnap.id}')">✔ Tayari</button>` : ''}
+                    <button class="btn btn-danger" onclick="deleteItem('health','${docSnap.id}')">X</button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    });
+
+    window.markHealthDone = async (id) => {
+        await updateDoc(doc(db, "health", id), { status: 'Imetolewa' });
+    };
+
+    // 6. HOUSE CHALLENGES REALTIME SYNC
+    document.getElementById('issueForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await addDoc(collection(db, "issues"), {
+            date: document.getElementById('isDate').value,
+            house: document.getElementById('isHouse').value,
+            type: document.getElementById('isType').value,
+            desc: document.getElementById('isDesc').value,
+            status: 'Inafanyiwa Kazi',
+            createdAt: Date.now()
+        });
+        e.target.reset();
+        document.getElementById('isDate').value = today;
+    });
+
+    onSnapshot(query(collection(db, "issues"), orderBy("createdAt", "desc")), (snap) => {
+        const tbody = document.getElementById('issueTableBody');
+        tbody.innerHTML = '';
+        snap.forEach(docSnap => {
+            const d = docSnap.data();
+            const solved = d.status === 'Imetatuliwa';
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${d.date}</td>
+                <td>${d.house}</td>
+                <td><strong>${d.type}</strong></td>
+                <td>${d.desc}</td>
+                <td><span class="badge ${solved ? 'badge-paid' : 'badge-danger'}">${d.status}</span></td>
+                <td>
+                    ${!solved ? `<button class="btn btn-success" onclick="solveIssue('${docSnap.id}')">✔ Tatua</button>` : ''}
+                    <button class="btn btn-danger" onclick="deleteItem('issues','${docSnap.id}')">X</button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    });
+
+    window.solveIssue = async (id) => {
+        await updateDoc(doc(db, "issues", id), { status: 'Imetatuliwa' });
+    };
+
+    // Global Delete Function
+    window.deleteItem = async (colName, id) => {
+        if (confirm('Una uhakika unataka kufuta taarifa hii?')) {
+            await deleteDoc(doc(db, colName, id));
+        }
+    };
+</script>
+</body>
+</html>
